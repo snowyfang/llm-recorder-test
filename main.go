@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/snowyfang/llm-recorder-go"
 )
@@ -37,6 +38,9 @@ func main() {
 	body, _ := io.ReadAll(resp.Body)
 	fmt.Printf("Response Status: %d\n", resp.StatusCode)
 	fmt.Printf("Response Body Length: %d\n", len(body))
+
+	// Give it a moment to write to the file
+	time.Sleep(1 * time.Second)
 
 	// 4. Verify the recording
 	fmt.Println("\nVerifying recorded data in test_traffic.jsonl...")
